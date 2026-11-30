@@ -1,6 +1,6 @@
 [versions]
 androidx-lifecycle = "2.11.0-alpha02"
-compose-multiplatform = "1.10.3"
+compose-multiplatform = "1.12.0-beta01"
 junit = "4.13.2"
 kotlin = "2.2.10"
 ksp = "2.2.10-2.0.2"
@@ -12,6 +12,8 @@ jnativehook = "2.2.2"
 jsoup = "1.18.3"
 autoServiceKsp = "1.2.0"
 autoService = "1.1.1"
+koin-bom = "4.0.2"
+dataStore = "1.2.1"
 
 [libraries]
 compose-icon-core = {module="org.jetbrains.compose.material:material-icons-core",version="1.7.3"}
@@ -23,6 +25,10 @@ androidx-lifecycle-viewmodel-compose = { module = "org.jetbrains.androidx.lifecy
 androidx-lifecycle-viewmodel-savestate = { module = "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-savedstate", version.ref = "androidx-lifecycle" }
 androidx-savestate = { module = "org.jetbrains.androidx.savedstate:savedstate", version = "1.3.4-rc01" }
 core-bundle = { module = "org.jetbrains.androidx.core:core-bundle", version = "1.1.0-alpha03" } # 如果需要bundle类，需要引入此包
+
+androidx-datastore = { module = "androidx.datastore:datastore", version.ref = "dataStore" }
+androidx-datastore-preferences = { module = "androidx.datastore:datastore-preferences", version.ref = "dataStore" }
+
 
 kotlin-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
 kotlin-coroutines-swing = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-swing", version.ref = "coroutines" }
@@ -39,6 +45,14 @@ jna-platform = { module = "net.java.dev.jna:jna-platform", version.ref = "jna" }
 # Global keyboard and mouse listeners for Java.
 jnativehook = { module = "com.github.kwhat:jnativehook", version.ref = "jnativehook" }
 jsoup = { module = "org.jsoup:jsoup", version.ref = "jsoup" }
+
+koin-bom = { module = "io.insert-koin:koin-bom", version.ref = "koin-bom" }
+koin-core = { module = "io.insert-koin:koin-core" }
+koin-android = { module = "io.insert-koin:koin-android" }
+koin-compose = { module = "io.insert-koin:koin-compose" }
+koin-compose-viewmodel = { module = "io.insert-koin:koin-compose-viewmodel" }
+koin-ktor = { module = "io.insert-koin:koin-ktor" }
+koin-test = { module = "io.insert-koin:koin-test" }
 
 [plugins]
 composeMultiplatform = { id = "org.jetbrains.compose", version.ref = "compose-multiplatform" }
