@@ -437,13 +437,16 @@ public static ** requireNonNull(...);
 -keep class androidx.compose.material3.TabPosition{*;}
 -dontwarn jetbrains.compose.accompanist.ui.components.**
 
-# #################################### jvm system spi需要保留的内容############################
+
+
+
+# #################################### 此库需要保留的内容############################
 # 仅有这一条不顶用，还是得保留接口和实现类
 -keep @com.google.auto.service.AutoService class * { *; }
 
 # 托盘实现
--keep class androidx.jvm.system.ui.tray.ISystemTray { *; }
--keep class * implements androidx.jvm.system.ui.tray.ISystemTray { *; }
+-keep class androidx.jvm.system.ui.tray.IFixedSystemTray { *; }
+-keep class * implements androidx.jvm.system.ui.tray.IFixedSystemTray { *; }
 
 # pathProvider相关
 -keep class androidx.jvm.system.core.AppBasePathProvider { *; }
