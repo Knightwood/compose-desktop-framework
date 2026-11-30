@@ -12,16 +12,12 @@ fun getOptIns() = setOf(
     "androidx.compose.foundation.ExperimentalFoundationApi",
     "androidx.compose.ui.ExperimentalComposeUiApi",
 )
-fun getFeatures() = setOf(
-    "context-receivers"
-)
 
 kotlin {
     jvmToolchain(17)
     compilerOptions {
         val optIns = getOptIns().map { "-Xopt-in=$it" }
-        val features = getFeatures().map { "-X$it" }
-        freeCompilerArgs.set(optIns + features)
+        freeCompilerArgs.set(optIns)
     }
 }
 

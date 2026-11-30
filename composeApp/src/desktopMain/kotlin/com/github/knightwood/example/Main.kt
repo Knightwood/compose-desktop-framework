@@ -6,9 +6,17 @@ import androidx.compose.desktop.runtime.core.startApplication
 import androidx.compose.desktop.runtime.utils.UncaughtExceptionContent
 import androidx.compose.desktop.runtime.utils.setUncaughtExceptionHandler
 import androidx.compose.desktop.runtime.window.*
+import androidx.compose.foundation.layout.Column
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ExitToApp
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -17,9 +25,6 @@ import androidx.compose.ui.window.ApplicationScope
 import androidx.compose.ui.window.application
 import androidx.jvm.system.core.*
 import androidx.jvm.system.ui.tray.FixedSystemTray
-import androidx.jvm.system.ui.tray.FixedTrayMenuBuilder.Companion.buildTrayMenu
-import androidx.jvm.system.ui.tray.FixedTrayMenuItem
-import androidx.jvm.system.ui.tray.TraySeparator
 import com.github.knightwood.example.acts.SplashActivity
 import com.github.knightwood.slf4j.kotlin.logFor
 
@@ -59,22 +64,41 @@ fun ApplicationScope.SystemTray() {
     val icon2 = rememberVectorPainter(Icons.Default.ExitToApp)
     FixedSystemTray(
         icon = painter, tooltip = "hello",
-        onLeftClick = {
+        primaryAction = {
             mainActivity?.run {
                 show()
                 composeWindow?.setWindowSizeState(WindowSizeState.Restore)
             }
         },
-        menu = remember {
-            buildTrayMenu {
-                this + FixedTrayMenuItem("settings", icon = icon1)
-                this + TraySeparator
-                this + FixedTrayMenuItem("exit", icon = icon2) {
-                    log.info("exit")
-                    MainApplication.ctx.exitApp()
+        menu = {
+            Surface(color = MaterialTheme.colorScheme.background) {
+                Column {
+                    DropdownMenuItem(
+                        onClick = {},
+                        leadingIcon = {
+                            Icon(icon1, null)
+                        },
+                        text = {
+                            Text("Hello")
+                        }
+                    )
+                    HorizontalDivider()
+                    DropdownMenuItem(
+                        onClick = {
+                            log.info("exit")
+                            MainApplication.ctx.exitApp()
+                        },
+                        leadingIcon = {
+                            Icon(icon2, null)
+                        },
+                        text = {
+                            Text("exit")
+                        }
+                    )
                 }
             }
-        })
+        }
+    )
 }
 
 
