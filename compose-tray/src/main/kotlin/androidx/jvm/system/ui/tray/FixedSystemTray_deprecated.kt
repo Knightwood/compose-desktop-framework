@@ -30,7 +30,7 @@ fun ApplicationScope.FixedSystemTray(
     menu: List<ITrayMenuItem> = remember { listOf() },
     onLeftClick: () -> Unit = {},
 ) {
-    FixedSystemTray(icon, tooltip, primaryAction = onLeftClick) {
+    FixedSystemTray(icon = icon, tooltip = tooltip, primaryAction = onLeftClick) {
         Surface(
             modifier = Modifier
                 .padding(horizontal = 16.dp, vertical = 12.dp),

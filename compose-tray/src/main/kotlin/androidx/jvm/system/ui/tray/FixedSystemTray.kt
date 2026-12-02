@@ -23,7 +23,9 @@ import androidx.compose.ui.window.ApplicationScope
 import androidx.compose.ui.window.WindowPosition
 import androidx.compose.ui.window.rememberDialogState
 import androidx.jvm.system.ui.tray.impl.FixedTray
+import androidx.jvm.system.ui.tray.impl.TrayState
 import androidx.jvm.system.ui.tray.impl.isTraySupported
+import androidx.jvm.system.ui.tray.impl.rememberTrayState
 import androidx.jvm.system.ui.tray.menu.DefaultFixedTrayMenuScope
 import androidx.jvm.system.ui.tray.menu.FixedTrayMenuScope
 import androidx.jvm.system.ui.tray.menu_dialog.BaseOptionsWindow
@@ -41,6 +43,7 @@ import java.util.*
  */
 @Composable
 fun ApplicationScope.FixedSystemTray(
+    state: TrayState = rememberTrayState(),
     icon: Painter,
     tooltip: String = "",
     primaryAction: () -> Unit = {},
@@ -52,13 +55,14 @@ fun ApplicationScope.FixedSystemTray(
         ServiceLoader.load(IFixedSystemTray::class.java).firstOrNull()
     }
     impl?.run {
-        TrayImpl(icon, tooltip, primaryAction, menu)
+        TrayImpl(state,icon, tooltip, primaryAction, menu)
     }
 }
 
 interface IFixedSystemTray {
     @Composable
     fun ApplicationScope.TrayImpl(
+        state: TrayState = rememberTrayState(),
         icon: Painter,
         tooltip: String,
         primaryAction: () -> Unit,
@@ -76,6 +80,7 @@ internal class DefaultFixedTrayFixed : IFixedSystemTray {
 
     @Composable
     override fun ApplicationScope.TrayImpl(
+        state: TrayState ,
         icon: Painter,
         tooltip: String,
         primaryAction: () -> Unit,
@@ -86,6 +91,7 @@ internal class DefaultFixedTrayFixed : IFixedSystemTray {
         FixedTray(
             tooltip = tooltip,
             icon = icon,
+            state = state,
             onClick = primaryAction,
             onRightClick = {
                 popUpPosition = it
