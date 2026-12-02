@@ -21,8 +21,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.window.ApplicationScope
+import androidx.compose.ui.window.Notification
+import androidx.compose.ui.window.Tray
+import androidx.compose.ui.window.application
 import androidx.jvm.system.core.*
 import androidx.jvm.system.ui.tray.FixedSystemTray
+import androidx.jvm.system.ui.tray.impl.rememberTrayState
 import com.github.knightwood.example.acts.SplashActivity
 import com.github.knightwood.slf4j.kotlin.logFor
 
@@ -55,13 +59,22 @@ fun ApplicationScope.SystemTray() {
     val painter = painterResource("icons/app_icon.svg")
     val icon1 = rememberVectorPainter(Icons.Default.Settings)
     val icon2 = rememberVectorPainter(Icons.Default.ExitToApp)
+    val state = rememberTrayState()
     FixedSystemTray(
+        state = state,
         icon = painter, tooltip = "hello",
         primaryAction = {
             mainActivity?.run {
                 show()
                 windowHolder.composeWindow.setWindowSizeState(WindowSizeState.Restore)
             }
+            state.sendNotification(
+                Notification(
+                    title = "Notification Title",
+                    message = "Notification Message",
+                    type = Notification.Type.Info,
+                )
+            )
         },
         menu = {
             Surface(color = MaterialTheme.colorScheme.background) {
