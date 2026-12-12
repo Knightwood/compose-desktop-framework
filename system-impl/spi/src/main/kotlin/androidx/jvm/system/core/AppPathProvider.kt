@@ -227,6 +227,7 @@ class DebugAppPathProvider : AppBasePathProvider {
     override val internalConfigDirPath: OkioPath = composeAppDir
         .resolve("DebugConfFile")
         .resolve("internal")
+        .resolve(".${AppInfoProvider.get().appName}")
         .resolve(".conf")
 
 }
